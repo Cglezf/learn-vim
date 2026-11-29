@@ -74,7 +74,7 @@ More exercises to test your skills, focusing on Visual mode and the `:s` substit
                 feedback = "Test 2.1 complete!",
             },
              {
-                instruction = "In this Common Lisp snippet, use Line Visual (`V`) to select the two lines inside the `let` form and delete them (`d`). Type `:LearnVim exc` to check.",
+                instruction = "In this Common Lisp snippet, use Line Visual (`V`) to select the first two lines of the `let` form and delete them (`d`). Type `:LearnVim exc` to check.",
                 type = "insert_text", -- Check buffer content
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson2_exercise2_setup.txt"),
                 start_cursor = {6, 2}, -- Cursor on the first '(' of the let form
