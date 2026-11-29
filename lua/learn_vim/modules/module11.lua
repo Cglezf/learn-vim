@@ -85,7 +85,7 @@ More exercises to test your skills, focusing on Visual mode and the `:s` substit
                 feedback = "Test 2.2 complete!",
             },
              {
-                instruction = "In this Prolog snippet, use `:s` to replace all occurrences of `parent` with `ancestor` on the line containing `parent(X, Y)`. Type `:LearnVim exc` to check.",
+                instruction = "In this Prolog snippet, use `:s` to replace all occurrences of `parent` with `ancestor` on the first line. Type `:LearnVim exc` to check.",
                 type = "insert_text", -- Check buffer content
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson2_exercise3_setup.txt"),
                 start_cursor = {5, 0}, -- Cursor on the first line
