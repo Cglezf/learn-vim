@@ -33,7 +33,7 @@ Let's start with the basic word text objects. Remember to use `:LearnVim exc` to
                 instruction = "In this Python snippet, place your cursor anywhere on the word 'example' and use `diw` to delete the inner word. Type `:LearnVim exc` to check.",
                 type = "insert_text", -- Check buffer content
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module13_lesson1_exercise1_setup.txt"),
-                start_cursor = {5, 20}, -- Cursor on 'p' of 'example'
+                start_cursor = {5, 30}, -- Cursor on 'p' of 'example'
                 validation = {
                     type = 'check_buffer_content',
                     target_content = Utils.read_file_content("lua/learn_vim/exercise_content/module13_lesson1_exercise1_target.txt")

@@ -34,7 +34,7 @@ Remember to use `:LearnVim exc` to check your work and `:LearnVim exr` to reset 
                 instruction = "In this Assembly snippet, change the instruction `mov eax, 1` to `mov ebx, 0`. Type `:LearnVim exc` to check.",
                 type = "insert_text", -- Check buffer content
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson1_exercise2_setup.txt"),
-                start_cursor = {7, 4}, -- Cursor on 'm' of mov eax, 1
+                start_cursor = {8, 4}, -- Cursor on 'm' of mov eax, 1
                 validation = {
                     type = 'check_buffer_content',
                     target_content = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson1_exercise2_target.txt")
@@ -152,7 +152,7 @@ More exercises to solidify your skills.
                 instruction = "In this Elixir snippet, use Line Visual (`V`) to select the two lines defining the function body and delete them (`d`). Type `:LearnVim exc` to check.",
                 type = "insert_text", -- Check buffer content
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson4_exercise1_setup.txt"),
-                start_cursor = {6, 2}, -- Cursor on 'm' of message
+                start_cursor = {7, 4}, -- Cursor on 'm' of message
                 validation = {
                     type = 'check_buffer_content',
                     target_content = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson4_exercise1_target.txt")
@@ -163,7 +163,7 @@ More exercises to solidify your skills.
                 instruction = "In this Erlang snippet, use Block Visual (`<C-v>`) to delete the leading spaces on the lines within the `case` expression. Type `:LearnVim exc` to check.",
                 type = "insert_text", -- Check buffer content
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson4_exercise2_setup.txt"),
-                start_cursor = {7, 8}, -- Cursor on the first space before "Alice"
+                start_cursor = {7, 7}, -- Cursor on the first space before "Alice"
                 validation = {
                     type = 'check_buffer_content',
                     target_content = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson4_exercise2_target.txt")
@@ -206,7 +206,7 @@ Almost there! A few more exercises to test your command mastery.
                 instruction = "In this Vue snippet, use Line Visual (`V`) to select the lines inside the `<script>` block and delete them (`d`). Type `:LearnVim exc` to check.",
                 type = "insert_text", -- Check buffer content
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson5_exercise2_setup.txt"),
-                start_cursor = {8, 0}, -- Cursor on 'export default {'
+                start_cursor = {10, 0}, -- Cursor on 'export default {'
                 validation = {
                     type = 'check_buffer_content',
                     target_content = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson5_exercise2_target.txt")
@@ -238,7 +238,7 @@ Almost done with the practice exercises!
                 instruction = "In this C snippet, change the word `int` to `float` in the function signature. Type `:LearnVim exc` to check.",
                 type = "insert_text", -- Check buffer content
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson6_exercise2_setup.txt"),
-                start_cursor = {6, 0}, -- Cursor on 'i' of the first 'int'
+                start_cursor = {7, 0}, -- Cursor on 'i' of the first 'int'
                 validation = {
                     type = 'check_buffer_content',
                     target_content = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson6_exercise2_target.txt")
@@ -430,7 +430,7 @@ Keep going! You're doing great!
                 instruction = "In this Vue snippet, change the word `message` to `greeting` in the `<template>` block. Type `:LearnVim exc` to check.",
                 type = "insert_text", -- Check buffer content
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson12_exercise2_setup.txt"),
-                start_cursor = {6, 12}, -- Cursor on 'm' of message
+                start_cursor = {6, 10}, -- Cursor on 'm' of message
                 validation = {
                     type = 'check_buffer_content',
                     target_content = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson12_exercise2_target.txt")
@@ -494,7 +494,7 @@ Use `:LearnVim exc` to check when you're done!
                 instruction = "Insert text to complete the sentence: 'You have successfully completed the LearnVim tutorial!'. Place your cursor after 'You have successfully completed the ' and insert 'LearnVim tutorial!'. Type `:LearnVim exc` to check.",
                 type = "insert_text", -- Check buffer content
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson14_exercise1_setup.txt"),
-                start_cursor = {6, 35}, -- Cursor after "the "
+                start_cursor = {6, 36}, -- Cursor after "the "
                 validation = {
                     type = 'check_buffer_content',
                     target_content = Utils.read_file_content("lua/learn_vim/exercise_content/module11_lesson14_exercise1_target.txt")

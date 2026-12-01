@@ -56,7 +56,7 @@ Let's play back the macro you recorded in the previous lesson (register `a`) to 
                 instruction = "Assuming you recorded `dw` into register `a` in the previous lesson: Place your cursor on the word 'DELETE', then type `@a` to play the macro and delete the word. Type `:LearnVim exc` to check.",
                 type = "insert_text", -- Check buffer content
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module10_lesson2_exercise1_setup.txt"),
-                start_cursor = {5, 0}, -- Cursor on 'D' of 'DELETE'
+                start_cursor = {6, 0}, -- Cursor on 'D' of 'DELETE'
                 validation = {
                     type = 'check_buffer_content',
                     target_content = Utils.read_file_content("lua/learn_vim/exercise_content/module10_lesson2_exercise1_target.txt")
