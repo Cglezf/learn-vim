@@ -274,7 +274,7 @@ If both tests work, your clipboard integration is likely set up correctly!
 If it doesn't work:
 * Type `:echo has('clipboard')` and check that it says `1`.
 * Type `:checkhealth` and look for clipboard-related messages.
-* Search online for "neovim clipboard not working [your operating system]".
+* Search online for `neovim clipboard not working [your operating system]`.
 
 Once you have successfully pasted the text into the exercise buffer using `"+p`, type `:LearnVim exc` to proceed. (We can only programmatically check the paste *into* Neovim).
 ]],

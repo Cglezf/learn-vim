@@ -18,7 +18,7 @@ A text object command consists of two characters:
 1.  An "inner" or "around" indicator:
     * `i`: Inner object (selects the content *inside* delimiters or the word itself, excluding surrounding whitespace/delimiters).
     * `a`: Around object (selects the content *and* the surrounding whitespace/delimiters).
-2.  The object itself (e.g., `w` for word, `s` for sentence, `p` for paragraph, `)` or `}` or `]` or `"` or `'` or ``` for delimiters).
+2.  The object itself (e.g., `w` for word, `s` for sentence, `p` for paragraph, `)` or `}` or `]` or `"` or `'` or `` ` `` for delimiters).
 
 You combine a text object with an operator (like `d`, `c`, `y`, `v`). For example:
 * `diw`: Delete **i**nner **w**ord.
@@ -111,8 +111,8 @@ Text objects are incredibly useful for working with code by targeting content wi
 * `a"`: Around double quotes.
 * `i'`: Inner single quotes.
 * `a'`: Around single quotes.
-* `i``: Inner backticks.
-* `a``: Around backticks.
+* `` i` ``: Inner backticks.
+* `` a` ``: Around backticks.
 
 Place your cursor *anywhere* within or on the delimiters to use these.
 

@@ -56,6 +56,7 @@ Now that you know how to exit, let's learn how to move! In Vim's Normal Mode, yo
 
 The most fundamental movement keys are:
 
+```text
 +===================================+
 |         BASIC CURSOR MOTION       |
 +===================================+
@@ -67,6 +68,7 @@ The most fundamental movement keys are:
 +-------------------------------------+
 | ← [h] Left    ↓ [j] Down    ↑ [k] Up    → [l] Right |
 +===================================+
+```
 
 *   `h` - moves the cursor one character to the Left.
 *   `j` - moves the cursor one line Down.
@@ -97,6 +99,7 @@ It takes practice, but these will become second nature. Try to avoid using the a
         explanation = [[
 Moving character by character with h, j, k, l is fundamental, but Vim offers more powerful motions to jump around your code faster.
 
+```text
 +===================================+
 |       WORD & LINE MOTIONS         |
 +===================================+
@@ -112,6 +115,7 @@ Moving character by character with h, j, k, l is fundamental, but Vim offers mor
 +-------------------------------------+
 |  w  b  e   0  ^  $   – all in Normal mode |
 +===================================+
+```
 
 *   `w` (word): Moves the cursor to the beginning of the next word.
 *   `b` (back): Moves the cursor to the beginning of the previous word.
@@ -155,6 +159,7 @@ Try these out! They significantly speed up navigation within lines.
         explanation = [[
 Moving around lines and words is great, but what about larger distances? Vim has commands to move through entire files and screens.
 
+```text
 +===================================+
 |      FILE-WIDE NAVIGATION         |
 +===================================+
@@ -172,6 +177,7 @@ Moving around lines and words is great, but what about larger distances? Vim has
 +-------------------------------------+
 |  “Edge” commands vs. “Screen” cmds   |
 +===================================+
+```
 
 File-level jumps:
 *   `gg`: Go to the very first line of the file.
