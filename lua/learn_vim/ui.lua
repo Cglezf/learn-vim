@@ -226,6 +226,15 @@ return function(M) -- Accept the parent module M as an argument
         vim.api.nvim_win_set_cursor(M.current_state.tutorial_winid, {1, 0})
         -- The explanations are written in Markdown: render them as such and hide the markup.
         vim.bo[tutorial_buf].filetype = 'markdown'
+        -- The markdown ftplugin starts treesitter only if the user's config enabled
+        -- `filetype plugin on` (`nvim -u NONE` and minimal vimrc/init.vim setups do not),
+        -- and then the explanation shows as plain text. Start it here so it renders
+        -- the same with any config; Neovim 0.10+ ships the markdown parsers.
+        if not vim.treesitter.highlighter.active[tutorial_buf] then
+            if not pcall(vim.treesitter.start, tutorial_buf, 'markdown') then
+                vim.bo[tutorial_buf].syntax = 'markdown' -- older Neovim: regex syntax, conceals too
+            end
+        end
         vim.wo[M.current_state.tutorial_winid].conceallevel = 2
 
         local exercise_buf = M.current_state.exercise_bufnr
