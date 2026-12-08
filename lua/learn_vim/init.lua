@@ -91,6 +91,7 @@ M.state = state_setup(M) -- Call setup function and assign result
 function M.start()
     -- Now that modules are assigned their tables correctly, call their functions.
     M.state.load_progress() -- Load saved progress
+    M.ui.remember_workspace() -- Tabs and buffers that are the user's, not the tutorial's
 
     -- Close all other windows before setting up the tutorial UI.
     -- This ensures the tutorial is the only thing visible.
@@ -165,6 +166,7 @@ function M.restart_tutorial()
      M.current_state.exercise_winid = -1
 
      M.state.save_progress() -- Save the reset state
+     M.ui.remember_workspace()
 
      -- Close all other windows before setting up the UI on restart as well
      pcall(vim.cmd, 'only')

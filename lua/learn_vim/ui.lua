@@ -8,6 +8,86 @@ return function(M) -- Accept the parent module M as an argument
     local Contents = require('learn_vim.contents') -- Require the contents module
     local Utils = require('learn_vim.utils') -- Require the utils module
 
+    -- Tabs and buffers that existed before the tutorial started: a layout reset never touches them.
+    local workspace_baseline = nil
+    -- "module.lesson" last drawn. Lessons 12.x open splits, tabs and buffers; they are
+    -- cleared when the lesson changes, not between exercises (12.3.2 builds on 12.3.1's split).
+    local shown_lesson = nil
+
+    --- Remembers the user's own tabs and buffers. Called by start and restart.
+    function M_ui.remember_workspace()
+        local tabs, bufs = {}, {}
+        for _, tab in ipairs(vim.api.nvim_list_tabpages()) do tabs[tab] = true end
+        for _, buf in ipairs(vim.api.nvim_list_bufs()) do bufs[buf] = true end
+        workspace_baseline = { tabs = tabs, bufs = bufs }
+        shown_lesson = nil
+    end
+
+    local function close_tutorial_tabs(keep_tab)
+        if not workspace_baseline then return end
+        for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
+            if tab ~= keep_tab and not workspace_baseline.tabs[tab] and vim.api.nvim_tabpage_is_valid(tab) then
+                -- tabclose! hides modified buffers instead of failing; nothing is discarded.
+                pcall(vim.cmd, 'tabclose! ' .. vim.api.nvim_tabpage_get_number(tab))
+            end
+        end
+    end
+
+    local function close_extra_windows(tab)
+        for _, win in ipairs(vim.api.nvim_tabpage_list_wins(tab)) do
+            if win ~= M.current_state.tutorial_winid and win ~= M.current_state.exercise_winid then
+                -- force: a window on a modified buffer is closed and the buffer kept hidden.
+                pcall(vim.api.nvim_win_close, win, true)
+            end
+        end
+    end
+
+    -- Unnamed buffers created during the tutorial (:tabnew, :new, :enew). Named files
+    -- the lessons open (:e $MYVIMRC) are the user's and stay loaded.
+    local function wipe_scratch_buffers()
+        if not workspace_baseline then return end
+        for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+            local own = buf == M.current_state.tutorial_bufnr or buf == M.current_state.exercise_bufnr
+            if not own and not workspace_baseline.bufs[buf] and vim.api.nvim_buf_get_name(buf) == ''
+                and vim.fn.bufwinid(buf) == -1 then
+                pcall(vim.api.nvim_buf_delete, buf, { force = true })
+            end
+        end
+    end
+
+    --- Layout Reset ---
+    -- Leaves only the tutorial and exercise windows: closes the tabs, splits and
+    -- scratch buffers that earlier lessons created. setup_tutorial_ui then restores
+    -- buffers and window options.
+    function M_ui.reset_layout()
+        local exercise_win = M.current_state.exercise_winid
+        if exercise_win == -1 or not vim.api.nvim_win_is_valid(exercise_win) then
+            return -- setup_tutorial_ui rebuilds both windows from scratch
+        end
+        local tab = vim.api.nvim_win_get_tabpage(exercise_win)
+        vim.api.nvim_set_current_win(exercise_win)
+        close_tutorial_tabs(tab)
+        close_extra_windows(tab)
+        wipe_scratch_buffers()
+    end
+
+    -- Window options of both panes, applied on every setup so a lesson that
+    -- changed them (:set number, :set wrap in module 14) does not carry them over.
+    local function apply_window_options()
+        local tutorial_win = M.current_state.tutorial_winid
+        local exercise_win = M.current_state.exercise_winid
+        local common = { number = false, relativenumber = false, signcolumn = 'no', foldcolumn = '0' }
+        for name, value in pairs(common) do
+            vim.wo[tutorial_win][name] = value
+            vim.wo[exercise_win][name] = value
+        end
+        vim.wo[tutorial_win].wrap = true
+        vim.wo[tutorial_win].winfixheight = true
+        vim.api.nvim_win_set_height(tutorial_win, 10)
+        vim.wo[exercise_win].wrap = false
+        vim.wo[exercise_win].number = true
+    end
+
     --- UI Setup ---
     -- Creates or finds the tutorial buffers and windows.
     -- Ensures the UI is in a consistent state.
@@ -113,12 +193,8 @@ return function(M) -- Accept the parent module M as an argument
              vim.api.nvim_set_current_win(M.current_state.exercise_winid)
         end
 
-        -- Re-apply key window options every time setup is called
-        vim.api.nvim_win_set_option(M.current_state.tutorial_winid, 'winfixheight', true)
-        vim.api.nvim_win_set_height(M.current_state.tutorial_winid, 10)
-        vim.api.nvim_win_set_option(M.current_state.exercise_winid, 'number', true)
-        vim.api.nvim_win_set_option(M.current_state.tutorial_winid, 'wrap', true)
-        vim.api.nvim_win_set_option(M.current_state.exercise_winid, 'wrap', false)
+        -- Re-apply all window options every time setup is called
+        apply_window_options()
     end
 
     --- Display Lesson Content ---
@@ -129,6 +205,11 @@ return function(M) -- Accept the parent module M as an argument
             return
         end
 
+        local lesson_key = module_id .. '.' .. lesson_id
+        if lesson_key ~= shown_lesson then
+            M_ui.reset_layout()
+            shown_lesson = lesson_key
+        end
         M_ui.setup_tutorial_ui()
 
         local tutorial_buf = M.current_state.tutorial_bufnr

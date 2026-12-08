@@ -222,9 +222,9 @@ function M.reset_current_exercise()
     local exercise_winid = state.exercise_winid
     local exercise_bufnr = state.exercise_bufnr
 
-    -- Guard against invalid window or buffer IDs
-    if not (exercise_winid and exercise_winid ~= -1 and vim.api.nvim_win_is_valid(exercise_winid) and
-            exercise_bufnr and exercise_bufnr ~= -1 and vim.api.nvim_buf_is_valid(exercise_bufnr)) then
+    -- Only a tutorial that was never started has nothing to reset. A window or buffer
+    -- closed by the lesson itself (:bd in 12.2.2, :close in 12.4.3) is rebuilt below.
+    if exercise_winid == -1 and exercise_bufnr == -1 then
         vim.notify("LearnVim: Tutorial window is not open. Please run :LearnVim start.", vim.log.levels.WARN)
         return
     end
@@ -233,25 +233,16 @@ function M.reset_current_exercise()
     local lesson_data = module_data and module_data['lesson' .. state.lesson]
     local exercise_data = lesson_data and lesson_data.exercises and lesson_data.exercises[state.exercise]
 
+    -- Full refresh: close the splits, tabs and scratch buffers the lessons opened, then
+    -- draw the exercise exactly as ui.display_lesson first did (same text, same start_cursor).
+    -- Exercises without setup_text (0.1.1, 0.1.2, 1.2.1) get their instruction header back
+    -- instead of failing in vim.split(nil).
+    LEARN_VIM.ui.reset_layout()
+    LEARN_VIM.ui.display_lesson(state.module, state.lesson)
+
     if not exercise_data then
         vim.notify("No exercise data to reset.", vim.log.levels.WARN)
         return
-    end
-
-    -- Clear the exercise buffer and set its content back to the setup_text
-    vim.api.nvim_buf_set_option(exercise_bufnr, 'modifiable', true) -- Ensure it's modifiable before clearing
-    vim.api.nvim_buf_set_lines(exercise_bufnr, 0, -1, false, {})
-    local lines = vim.split(exercise_data.setup_text, '\n')
-    vim.api.nvim_buf_set_lines(exercise_bufnr, 0, 0, false, lines)
-
-     -- Reset cursor position if specified
-    if exercise_data.start_cursor then
-        -- Same placement as ui.display_lesson: start_cursor is passed as is ({line, 0-based column}),
-        -- so a reset puts the cursor exactly where the exercise started.
-        vim.api.nvim_win_set_cursor(exercise_winid, exercise_data.start_cursor)
-    else
-         -- Default to top-left if not specified
-         vim.api.nvim_win_set_cursor(exercise_winid, {1, 0})
     end
 
     vim.notify("Exercise reset.", vim.log.levels.INFO)
