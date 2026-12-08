@@ -69,6 +69,7 @@ return function(M) -- Accept the parent module M as an argument
         close_tutorial_tabs(tab)
         close_extra_windows(tab)
         wipe_scratch_buffers()
+        vim.v.hlsearch = 0
     end
 
     -- Window options of both panes, applied on every setup so a lesson that
