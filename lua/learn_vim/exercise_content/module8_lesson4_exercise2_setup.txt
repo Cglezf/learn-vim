@@ -1,5 +1,5 @@
 " --- Exercise 8.4.2 ---
-" Instruction: Yank the word 'YANKED' using `yw`. Then move to the end of the last line and paste *only* the yanked text (not deleted text) using `"0p`. Type `:LearnVim exc` to check.
+" Instruction: Yank the word 'YANKED' using `yw`. Then move to the end of the line 'Paste yanked text here:' and paste *only* the yanked text (not deleted text) using `"0p`. Type `:LearnVim exc` to check.
 " Use `:LearnVim exc` to check, `:LearnVim exr` to reset.
 " ---------------------------------------------
 

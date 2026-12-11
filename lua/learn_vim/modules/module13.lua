@@ -190,7 +190,7 @@ Let's practice combining operators and Visual mode with text objects. Remember t
                 feedback = "You changed text inside parentheses!",
             },
              {
-                instruction = [[In this Ruby snippet, place your cursor anywhere inside the double quotes `""` and use `yi"` to yank the inner double quotes. Then move to the line below and paste using `p`. Type `:LearnVim exc` to check.]],
+                instruction = [[In this Ruby snippet, place your cursor anywhere inside the double quotes `""` and use `yi"` to yank the inner double quotes. Then move to the end of the line below and paste using `p`. Type `:LearnVim exc` to check.]],
                 type = "insert_text", -- Check buffer content
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module13_lesson4_exercise3_setup.txt"),
                 start_cursor = {5, 10}, -- Cursor inside the double quotes

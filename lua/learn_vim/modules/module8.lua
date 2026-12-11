@@ -151,7 +151,7 @@ Let's practice using a few special registers. Use `:LearnVim exc` to check and `
 ]],
         exercises = {
             {
-                instruction = "Insert the text 'hello'. Press `<Esc>`. Then move to the next line and paste the inserted text using `\".p`. Type `:LearnVim exc` to check.",
+                instruction = "Insert the text 'hello'. Press `<Esc>`. Then move to the end of the next line and paste the inserted text using `\".p`. Type `:LearnVim exc` to check.",
                 type = "insert_text",
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module8_lesson4_exercise1_setup.txt"),
                 start_cursor = {6, 16}, -- Cursor on the ':' of "Insert text here:"
@@ -166,7 +166,7 @@ Let's practice using a few special registers. Use `:LearnVim exc` to check and `
                 -- TODO: Improve validation to check if the pasted text matches the inserted text.
             },
              {
-                instruction = "Yank the word 'YANKED' using `yw`. Then move to the end of the last line and paste *only* the yanked text (not deleted text) using `\"0p`. Type `:LearnVim exc` to check.",
+                instruction = "Yank the word 'YANKED' using `yw`. Then move to the end of the line 'Paste yanked text here:' and paste *only* the yanked text (not deleted text) using `\"0p`. Type `:LearnVim exc` to check.",
                 type = "insert_text",
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module8_lesson4_exercise2_setup.txt"),
                 start_cursor = {6, 0}, -- Cursor on 'Y' of 'YANKED'
@@ -197,7 +197,7 @@ Let's practice deleting text without affecting the paste buffer. Use `:LearnVim 
 ]],
         exercises = {
             {
-                instruction = "Yank the word 'YANKED' using `yw`. Then, delete the word 'DELETE' using `\"_dw` (into the black hole register). Finally, move to the end of the last line and paste using `p`. The pasted text should be 'YANKED', not 'DELETE'. Type `:LearnVim exc` to check.",
+                instruction = "Yank the word 'YANKED' using `yw`. Then, delete the word 'DELETE' using `\"_dw` (into the black hole register). Finally, move to the end of the line 'Paste here:' and paste using `p`. The pasted text should be 'YANKED', not 'DELETE'. Type `:LearnVim exc` to check.",
                 type = "insert_text",
                 setup_text = Utils.read_file_content("lua/learn_vim/exercise_content/module8_lesson5_exercise1_setup.txt"),
                 start_cursor = {6, 0}, -- Start on 'Y' of 'YANKED'

@@ -1,5 +1,5 @@
 " --- Exercise 8.4.1 ---
-" Instruction: Insert the text 'hello'. Press `<Esc>`. Then move to the next line and paste the inserted text using `".p`. Type `:LearnVim exc` to check.
+" Instruction: Insert the text 'hello'. Press `<Esc>`. Then move to the end of the next line and paste the inserted text using `".p`. Type `:LearnVim exc` to check.
 " Use `:LearnVim exc` to check, `:LearnVim exr` to reset.
 " ---------------------------------------------
 
