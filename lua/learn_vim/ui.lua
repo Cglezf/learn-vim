@@ -178,7 +178,6 @@ return function(M) -- Accept the parent module M as an argument
 
               -- Ensure buffer options are correct
             Utils.set_buffer_options(M.current_state.tutorial_bufnr, {
-                readonly = true,
                 modifiable = false,
                 wrap = true,
                 bufhidden = 'hide'
@@ -220,7 +219,6 @@ return function(M) -- Accept the parent module M as an argument
         vim.api.nvim_buf_set_lines(tutorial_buf, 0, 0, false, explanation_lines)
         Utils.set_buffer_options(tutorial_buf, {
             modifiable = false,
-            readonly = true,
             bufhidden = 'hide',
             wrap = true
         })
